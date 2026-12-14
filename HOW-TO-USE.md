@@ -6,7 +6,8 @@
 |-------|--------|----------------|
 | 60 min screening | `platform-screening-duplicate-work/` or `system-repair/01-duplicate-webhook-deliveries/` | `TestRetryStormDoesNotDuplicateSideEffects` |
 | 90 min deep dive | `platform-deep-dive-stuck-rollout/` or `system-repair/06-stuck-config-rollout/` | `TestMixedFleet_NoDuplicateApply`, `TestMixedFleet_v2AgentEventuallyAppliesWhenCompatible` |
-| System repair (pick one) | `system-repair/01-…` through `25-…` | See `system-repair/README.md`; run `./system-repair/verify-starters.sh` before interviews |
+| System repair (Go) | `system-repair/01`, `02`, or `06` | See `system-repair/README.md`; `./system-repair/verify-starters.sh` |
+| System repair (Marketplace) | clone `interview-terminal`, `marketplace/` | Site: System repair → Marketplace (M01–M10) |
 
 ## 2. Email to candidate (copy)
 

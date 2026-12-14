@@ -153,38 +153,24 @@ Pick 5–8 per session. Do not read as a quiz; use when relevant.
 | A1 | Yes — `platform-screening-duplicate-work` or `system-repair/01-duplicate-webhook-deliveries` |
 | A2 | Yes — `platform-deep-dive-stuck-rollout` or `system-repair/06-stuck-config-rollout` |
 | A3–A7 | No — provide your own starter or oral only (A7) |
-| **SR-01…SR-25** | Yes — `system-repair/<NN>-*/` (see `system-repair/README.md`) |
+| **SR-01, SR-02, SR-06** | Yes — `system-repair/01|02|06-*` (see `system-repair/README.md`) |
+| **SR-M01…M10** | Yes — clone `interview-terminal`, use `marketplace/` (site: System repair → Marketplace) |
 
 ---
 
-## Part D — System repair (25 codebases, 60–90 min each)
+## Part D — System repair at scale (60–90 min each)
 
-Give the candidate **one folder** under `system-repair/`. They run `go test ./...`; failing tests are the incident. Paste the **Incident** section from that folder’s `README.md`.
+**Tracks:**
+
+1. [Cappy Marketplace](https://github.com/databahn-ai/interview-terminal/tree/main/marketplace) in **interview-terminal** — ten incidents (pytest, multi-module app). Site: **System repair → Marketplace**.
+2. **Go platform** — multi-package services **01**, **02**, **06** only (single-file stubs were removed).
+
+For **Go**, give one folder under `system-repair/`. They run `go test ./...`; failing tests are the incident. Paste **Incident** from that folder’s `README.md`.
 
 | ID | Folder | Primary failing test |
 |----|--------|----------------------|
 | SR-01 | `system-repair/01-duplicate-webhook-deliveries/` | `TestRetryStormDoesNotDuplicateSideEffects` |
 | SR-02 | `system-repair/02-duplicate-checkout-retry/` | `TestIdempotentCheckoutRetry` |
-| SR-03 | `system-repair/03-outbox-duplicate-publish/` | `TestOutboxPublishesOnce` |
-| SR-04 | `system-repair/04-saga-missing-compensation/` | `TestSagaReleasesInventoryOnPaymentFail` |
-| SR-05 | `system-repair/05-consumer-double-apply/` | `TestConsumerAtLeastOnceIdempotent` |
 | SR-06 | `system-repair/06-stuck-config-rollout/` | `TestMixedFleet_NoDuplicateApply` |
-| SR-07 | `system-repair/07-feature-flag-regional-default/` | `TestRegionalFlagOverride` |
-| SR-08 | `system-repair/08-config-unsafe-reload/` | `TestReloadKeepsInvariant` (use `go test -race`) |
-| SR-09 | `system-repair/09-kill-switch-bypass/` | `TestKillSwitchBlocksWrites` |
-| SR-10 | `system-repair/10-connection-pool-leak/` | `TestPoolReturnsConnection` |
-| SR-11 | `system-repair/11-context-goroutine-leak/` | `TestWorkerRespectsCancel` |
-| SR-12 | `system-repair/12-unbounded-queue-no-backpressure/` | `TestQueueRejectsWhenFull` |
-| SR-13 | `system-repair/13-retry-storm-no-cap/` | `TestRetryBudgetExhausted` |
-| SR-14 | `system-repair/14-inventory-lost-update/` | `TestConcurrentCheckoutNoOversell` |
-| SR-15 | `system-repair/15-wallet-deadlock-ordering/` | `TestTransferNoDeadlock` |
-| SR-16 | `system-repair/16-permission-cache-stale/` | `TestRevokeImmediateDeny` |
-| SR-17 | `system-repair/17-projector-out-of-order/` | `TestProjectorIgnoresStaleVersion` |
-| SR-18 | `system-repair/18-tenant-list-leak/` | `TestListInvoicesTenantScoped` |
-| SR-19 | `system-repair/19-admin-route-missing-authz/` | `TestAdminRefundForbiddenForUser` |
-| SR-20 | `system-repair/20-webhook-signature-body-mismatch/` | `TestWebhookRejectsWrongSignature` |
-| SR-21 | `system-repair/21-service-token-too-broad/` | `TestWriteRequiresWriteScope` |
-| SR-22 | `system-repair/22-missing-correlation-id/` | `TestPropagatesRequestID` |
-| SR-23 | `system-repair/23-misleading-retry-config/` | `TestBackoffIncreases` |
-| SR-24 | `system-repair/24-extract-notification-boundary/` | `TestPlatformWiresNotifier` |
-| SR-25 | `system-repair/25-dual-write-search-drift/` | `TestSearchIndexUpdatedWithSQL` |
+
+**Build / algorithm interviews** (e.g. Bloom filter, heap top-K): use **interview-terminal Round 1** or add from `BACKLOG-IMPLEMENTATION.md` — not the system-repair Go folders.
