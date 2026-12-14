@@ -1,44 +1,24 @@
-# System repair — 25 debug exercises
+# System repair exercises (large codebases only)
 
-Each folder is a **small Go service** (or multi-package app) with a **real defect**. Candidates run `go test ./...`; failing tests are the incident. Fix minimally until green.
+No single-file `app.go` stubs. Use these **multi-package Go services** or the **Cappy Marketplace** app in [interview-terminal](https://github.com/databahn-ai/interview-terminal).
 
-**Verify starters (CI):** `./verify-starters.sh` — expects every exercise to fail tests before the fix.
+| Folder | Shape | Primary failing test |
+|--------|--------|----------------------|
+| `01-duplicate-webhook-deliveries/` | queue, processor, store, webhook | `TestRetryStormDoesNotDuplicateSideEffects` |
+| `02-duplicate-checkout-retry/` | store, checkout, httpapi | `TestIdempotentCheckoutRetry` |
+| `06-stuck-config-rollout/` | agent fleet + cloud stub | `TestMixedFleet_*` |
 
-**Candidate zip:** zip one folder, exclude `INTERVIEWER.md`:
+**Marketplace (Python):** clone `interview-terminal`, work under `marketplace/` — ten incidents on the practice site under **System repair → Marketplace** (same stories as Nightmare Mode, full app + pytest).
+
+**Verify starters:** `./verify-starters.sh` — each exercise above must **fail** `go test ./...` until fixed.
+
+**Candidate zip:**
 
 ```bash
 cd system-repair/01-duplicate-webhook-deliveries
 zip -r ../../candidate-sr-01.zip . -x INTERVIEWER.md
 ```
 
-| # | Folder | Failing test (starter) | Theme |
-|---|--------|------------------------|--------|
-| 01 | `01-duplicate-webhook-deliveries/` | `TestRetryStormDoesNotDuplicateSideEffects` | Idempotency / retries |
-| 02 | `02-duplicate-checkout-retry/` | `TestIdempotentCheckoutRetry` | Idempotency key |
-| 03 | `03-outbox-duplicate-publish/` | `TestOutboxPublishesOnce` | Outbox duplicate |
-| 04 | `04-saga-missing-compensation/` | `TestSagaReleasesInventoryOnPaymentFail` | Saga compensate |
-| 05 | `05-consumer-double-apply/` | `TestConsumerAtLeastOnceIdempotent` | Consumer dedupe |
-| 06 | `06-stuck-config-rollout/` | `TestMixedFleet_*` | Rollout / fleet |
-| 07 | `07-feature-flag-regional-default/` | `TestRegionalFlagOverride` | Feature flags |
-| 08 | `08-config-unsafe-reload/` | `TestReloadKeepsInvariant` (`-race`) | Config concurrency |
-| 09 | `09-kill-switch-bypass/` | `TestKillSwitchBlocksWrites` | Kill switch |
-| 10 | `10-connection-pool-leak/` | `TestPoolReturnsConnection` | Pool leak |
-| 11 | `11-context-goroutine-leak/` | `TestWorkerRespectsCancel` | Context / goroutines |
-| 12 | `12-unbounded-queue-no-backpressure/` | `TestQueueRejectsWhenFull` | Backpressure |
-| 13 | `13-retry-storm-no-cap/` | `TestRetryBudgetExhausted` | Retry budget |
-| 14 | `14-inventory-lost-update/` | `TestConcurrentCheckoutNoOversell` | Lost update |
-| 15 | `15-wallet-deadlock-ordering/` | `TestTransferNoDeadlock` | Deadlock order |
-| 16 | `16-permission-cache-stale/` | `TestRevokeImmediateDeny` | Cache invalidation |
-| 17 | `17-projector-out-of-order/` | `TestProjectorIgnoresStaleVersion` | Event ordering |
-| 18 | `18-tenant-list-leak/` | `TestListInvoicesTenantScoped` | Multi-tenant |
-| 19 | `19-admin-route-missing-authz/` | `TestAdminRefundForbiddenForUser` | Authz |
-| 20 | `20-webhook-signature-body-mismatch/` | `TestWebhookRejectsWrongSignature` | Webhook HMAC |
-| 21 | `21-service-token-too-broad/` | `TestWriteRequiresWriteScope` | Service scope |
-| 22 | `22-missing-correlation-id/` | `TestPropagatesRequestID` | Correlation ID |
-| 23 | `23-misleading-retry-config/` | `TestBackoffIncreases` | Retry backoff |
-| 24 | `24-extract-notification-boundary/` | `TestPlatformWiresNotifier` | Architecture / boundary |
-| 25 | `25-dual-write-search-drift/` | `TestSearchIndexUpdatedWithSQL` | Dual write |
+**Legacy aliases:** `platform-screening-duplicate-work/` = **01**; `platform-deep-dive-stuck-rollout/` = **06**.
 
-**Legacy paths:** `platform-screening-duplicate-work/` and `platform-deep-dive-stuck-rollout/` are copies of **01** and **06**.
-
-**Regenerate 02–05, 07–25:** `python3 generate_exercises.py` (then re-apply manual fixes for 08, 11, 14, 15 if needed).
+**Algorithm / data-structure implementation** (Bloom filter, LRU, etc.) belongs on the [interview-terminal](https://github.com/databahn-ai/interview-terminal) **Round 1** track, not here. See `BACKLOG-IMPLEMENTATION.md` for problems to add next.
